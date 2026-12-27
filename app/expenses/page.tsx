@@ -1,39 +1,29 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import EmptyState from "@/components/EmptyState";
 import ExpenseList from "@/components/ExpenseList";
 import FilterBar, { EMPTY_FILTERS } from "@/components/FilterBar";
 import Skeleton from "@/components/Skeleton";
-import { useToast } from "@/components/Toast";
 import { useExpenses } from "@/lib/ExpensesContext";
 import type { ExpenseFilters } from "@/lib/types";
-import { exportToCSV, filterExpenses, formatCurrency, sortByDateDesc, todayISO } from "@/lib/utils";
+import { filterExpenses, formatCurrency, sortByDateDesc } from "@/lib/utils";
 
 export default function ExpensesPage() {
   const { expenses, loading } = useExpenses();
-  const toast = useToast();
   const [filters, setFilters] = useState<ExpenseFilters>(EMPTY_FILTERS);
   const filtered = useMemo(() => sortByDateDesc(filterExpenses(expenses, filters)), [expenses, filters]);
   const total = filtered.reduce((s, e) => s + e.amount, 0);
-
-  const handleExport = () => {
-    try {
-      exportToCSV(filtered, `expenses-${todayISO()}.csv`);
-      toast({ kind: "success", message: `Exported ${filtered.length} expense${filtered.length === 1 ? "" : "s"} to CSV.` });
-    } catch {
-      toast({ kind: "error", message: "Export failed. Please try again." });
-    }
-  };
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Expenses</h1>
-          <p className="text-sm text-slate-500">Search, filter, edit and export your expenses.</p>
+          <p className="text-sm text-slate-500">Search, filter and edit your expenses.</p>
         </div>
-        <button className="btn-secondary" onClick={handleExport} disabled={loading || filtered.length === 0}>⬇ Export CSV</button>
+        <Link href="/exports" className="btn-secondary">Export or share</Link>
       </div>
       {loading ? (
         <Skeleton className="h-96" />

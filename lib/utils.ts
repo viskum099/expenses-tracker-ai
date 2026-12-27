@@ -63,20 +63,3 @@ export function filterExpenses(expenses: Expense[], f: ExpenseFilters): Expense[
 export function sortByDateDesc(expenses: Expense[]): Expense[] {
   return [...expenses].sort((a, b) => (a.date === b.date ? b.createdAt.localeCompare(a.createdAt) : b.date.localeCompare(a.date)));
 }
-
-export function exportToCSV(expenses: Expense[], filename = "expenses.csv") {
-  const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
-  const rows = [
-    ["Date", "Category", "Description", "Amount"].join(","),
-    ...sortByDateDesc(expenses).map((e) => [e.date, e.category, esc(e.description), e.amount.toFixed(2)].join(",")),
-  ];
-  const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}

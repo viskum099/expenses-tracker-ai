@@ -14,10 +14,12 @@ npm run build && npm start
 ## Project structure
 
 ```
-app/            layout, Dashboard (/), Expenses (/expenses)
+app/            layout, Dashboard (/), Expenses (/expenses), Exports (/exports), shared reports (/shared)
 components/     AppShell (nav + add/edit modal), ExpenseForm, ExpenseList, FilterBar,
                 SummaryCards, Charts, Modal, Toast, EmptyState, Skeleton
-lib/            types, utils (validation, filtering, CSV), ExpensesContext (localStorage), sampleData
+  cloud/        the Exports page: create, connections, schedules, history, shared links
+lib/            types, utils (validation, filtering), ExpensesContext (localStorage), sampleData
+  cloud/        report templates, schedules, share links, and CloudContext, which runs exports in the background
 ```
 
 ## Testing checklist
@@ -28,6 +30,6 @@ lib/            types, utils (validation, filtering, CSV), ExpensesContext (loca
 4. **Expenses page**: search by description, filter by category, set a date range or use a preset (This month / Last 30 days / This year), and clear filters. Count and total update live.
 5. **Edit**: hover a row (always visible on mobile) → ✎ → change it → save.
 6. **Delete**: 🗑 → confirm → toast with **Undo**.
-7. **Export**: **Export CSV** downloads the currently filtered list.
+7. **Exports**: pick a report and a destination on the Exports page. Email and cloud services are simulated: nothing leaves the browser. Downloads, share links and QR codes are real. Schedules run only while the app is open.
 8. **Persistence**: reload the page; the data is still there. To reset, run `localStorage.removeItem("expense-tracker:v1")` in the browser console.
 9. **Responsive**: narrow the window or use device mode; the modal becomes a bottom sheet.

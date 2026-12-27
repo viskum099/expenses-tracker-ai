@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { CloudProvider } from "@/lib/cloud/CloudContext";
 import { ExpensesProvider, useExpenses } from "@/lib/ExpensesContext";
 import type { Expense } from "@/lib/types";
 import { formatCurrency } from "@/lib/utils";
+import ActivityIndicator from "./cloud/ActivityIndicator";
 import ExpenseForm from "./ExpenseForm";
 import Modal from "./Modal";
 import { ToastProvider, useToast } from "./Toast";
@@ -49,7 +51,10 @@ function Nav() {
   const links = [
     { href: "/", label: "Dashboard" },
     { href: "/expenses", label: "Expenses" },
+    { href: "/exports", label: "Exports" },
   ];
+  // People opening a share link see only the report.
+  if (pathname === "/shared") return null;
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
@@ -60,7 +65,7 @@ function Nav() {
         <nav className="flex items-center gap-1">
           {links.map((l) => (
             <Link key={l.href} href={l.href}
-              className={`rounded-lg px-3 py-2 text-sm font-medium transition ${pathname === l.href ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:bg-slate-100"}`}>
+              className={`rounded-lg px-2 py-2 text-sm font-medium transition sm:px-3 ${pathname === l.href ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:bg-slate-100"}`}>
               {l.label}
             </Link>
           ))}
@@ -83,11 +88,14 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <ToastProvider>
       <ExpensesProvider>
-        <Editor>
-          <Nav />
-          <StorageError />
-          <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</main>
-        </Editor>
+        <CloudProvider>
+          <Editor>
+            <Nav />
+            <StorageError />
+            <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</main>
+            <ActivityIndicator />
+          </Editor>
+        </CloudProvider>
       </ExpensesProvider>
     </ToastProvider>
   );
