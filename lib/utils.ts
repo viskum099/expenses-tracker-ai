@@ -67,8 +67,8 @@ export function sortByDateDesc(expenses: Expense[]): Expense[] {
 export function exportToCSV(expenses: Expense[], filename = "expenses.csv") {
   const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
   const rows = [
-    ["Date", "Category", "Description", "Amount"].join(","),
-    ...sortByDateDesc(expenses).map((e) => [e.date, e.category, esc(e.description), e.amount.toFixed(2)].join(",")),
+    ["Date", "Category", "Amount", "Description"].join(","),
+    ...sortByDateDesc(expenses).map((e) => [e.date, e.category, e.amount.toFixed(2), esc(e.description)].join(",")),
   ];
   const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);

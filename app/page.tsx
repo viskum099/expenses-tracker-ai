@@ -7,16 +7,25 @@ import ExpenseList from "@/components/ExpenseList";
 import Skeleton from "@/components/Skeleton";
 import SummaryCards from "@/components/SummaryCards";
 import { useExpenses } from "@/lib/ExpensesContext";
-import { sortByDateDesc } from "@/lib/utils";
+import { exportToCSV, sortByDateDesc, todayISO } from "@/lib/utils";
 
 export default function DashboardPage() {
   const { expenses, loading } = useExpenses();
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
-        <p className="text-sm text-slate-500">An overview of where your money goes.</p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
+          <p className="text-sm text-slate-500">An overview of where your money goes.</p>
+        </div>
+        <button
+          className="btn-secondary"
+          disabled={loading || expenses.length === 0}
+          onClick={() => exportToCSV(expenses, `expenses-${todayISO()}.csv`)}
+        >
+          Export Data
+        </button>
       </div>
       {loading ? (
         <>
