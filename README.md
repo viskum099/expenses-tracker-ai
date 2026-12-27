@@ -17,7 +17,9 @@ npm run build && npm start
 app/            layout, Dashboard (/), Expenses (/expenses)
 components/     AppShell (nav + add/edit modal), ExpenseForm, ExpenseList, FilterBar,
                 SummaryCards, Charts, Modal, Toast, EmptyState, Skeleton
-lib/            types, utils (validation, filtering, CSV), ExpensesContext (localStorage), sampleData
+  export/       ExportDialog and its parts (format, filters, preview)
+lib/            types, utils (validation, filtering), ExpensesContext (localStorage), sampleData
+  export/       record selection, file naming, download, and one serializer per format
 ```
 
 ## Testing checklist
@@ -28,6 +30,6 @@ lib/            types, utils (validation, filtering, CSV), ExpensesContext (loca
 4. **Expenses page**: search by description, filter by category, set a date range or use a preset (This month / Last 30 days / This year), and clear filters. Count and total update live.
 5. **Edit**: hover a row (always visible on mobile) → ✎ → change it → save.
 6. **Delete**: 🗑 → confirm → toast with **Undo**.
-7. **Export**: **Export CSV** downloads the currently filtered list.
+7. **Export**: **Export…** opens a dialog that starts from the page's current filters. Choose CSV, JSON or PDF, adjust dates, categories, sort order and file name, check the preview, then export.
 8. **Persistence**: reload the page; the data is still there. To reset, run `localStorage.removeItem("expense-tracker:v1")` in the browser console.
 9. **Responsive**: narrow the window or use device mode; the modal becomes a bottom sheet.
